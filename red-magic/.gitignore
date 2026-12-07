@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+*.key
+*.gpg
+*.tar.gz
+state/
+devices/
+secrets/
+backups/
+checkpoints/
+compose.json
+images.lock.json
+config.json
+generated/

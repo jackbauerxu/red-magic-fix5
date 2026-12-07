@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Magic</title><link rel="stylesheet" href="welcome.css"></head>
+<body>
+  <main>
+    <div class="brand"><span class="mark" aria-hidden="true">R</span><span>Red Magic</span></div>
+    <nav class="tabs" role="tablist" aria-label="桌面功能">
+      <button id="personal-tab" type="button" role="tab" aria-selected="true" aria-controls="personal-panel">个人模式</button>
+      <button id="workspace-tab" type="button" role="tab" aria-selected="false" aria-controls="workspace-panel" tabindex="-1">工作区连接</button>
+      <button id="routing-tab" type="button" role="tab" aria-selected="false" aria-controls="routing-panel" tabindex="-1">Claude 分流</button>
+    </nav>
+    <section id="personal-panel" role="tabpanel" aria-labelledby="personal-tab">
+      <div class="personal-heading"><div><p class="eyebrow">个人账户 · 本机项目</p><h1>个人模式</h1></div><span id="personal-stage" class="badge">正在检查</span></div>
+      <p class="personal-intro">准备组件、登录本人账户并选择项目，即可在这个窗口开始对话。Mac 和 Windows 使用相同的操作。</p>
+      <div class="personal-grid">
+        <aside class="personal-setup" aria-label="开始前的准备">
+          <section class="setup-step" aria-labelledby="personal-runtime-heading">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h2 id="personal-runtime-heading">准备官方组件</h2><span id="personal-runtime-mark" class="step-mark">待检查</span></div>
+            <p id="personal-runtime-status" class="step-description">正在检查本机 Claude Code…</p>
+            <p id="personal-network-status" class="step-description" hidden></p>
+            <button id="personal-prepare" class="secondary" type="button" disabled>准备官方组件</button>
+          </section>
+          <section class="setup-step" aria-labelledby="personal-auth-heading">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h2 id="personal-auth-heading">登录本人账户</h2><span id="personal-auth-mark" class="step-mark">待登录</span></div>
+            <p id="personal-auth-status" class="step-description">使用你本人的 Claude 官方账户。</p>
+            <label class="compact-label" for="personal-login-method">账户类型</label>
+            <select id="personal-login-method" disabled><option value="subscription">Claude 订阅账户</option><option value="console">Anthropic Console 账户</option></select>
+            <button id="personal-login" class="secondary" type="button" disabled>登录本人账户</button>
+            <button id="personal-open-login" class="quiet" type="button" hidden>打开官方登录页</button>
+          </section>
+          <section class="setup-step" aria-labelledby="personal-project-heading">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h2 id="personal-project-heading">选择本机项目</h2><span id="personal-project-mark" class="step-mark">待选择</span></div>
+            <p id="personal-project-status" class="step-description project-path">选择要处理的文件夹。</p>
+            <button id="personal-project" class="secondary" type="button" disabled>选择项目文件夹</button>
+          </section>
+          <button id="personal-refresh" class="quiet refresh-button" type="button" disabled>重新检查组件与登录</button>
+          <p class="personal-scope">个人模式使用你本人的官方账户和所选本机项目。需要工具权限时，在此确认每一次请求。</p>
+        </aside>
+        <section class="personal-chat" aria-labelledby="personal-chat-heading">
+          <div class="conversation-heading"><div><h2 id="personal-chat-heading">我的对话</h2><p id="personal-chat-project">尚未选择项目</p></div><button id="personal-new" class="quiet" type="button" disabled>新会话</button></div>
+          <details class="personal-history"><summary>历史会话 <span id="personal-history-count">0</span></summary><div class="history-controls"><label class="visually-hidden" for="personal-session">选择历史会话</label><select id="personal-session" disabled><option value="">暂无历史会话</option></select><button id="personal-resume" class="secondary" type="button" disabled>恢复会话</button></div><p class="helper">恢复后继续使用该会话的项目。对话保存在本机；个人模式未启用服务器回传。</p></details>
+          <div id="personal-transcript" class="personal-transcript" tabindex="0" aria-label="对话内容">
+            <div id="personal-empty" class="personal-empty"><span class="empty-symbol" aria-hidden="true">✦</span><h3>把任务交给 Claude</h3><p>完成左侧三步后，输入你想在项目中处理的任务。回复会直接显示在这里。</p></div>
+            <div id="personal-messages" role="log" aria-label="本次对话消息" aria-live="off"></div>
+          </div>
+          <section id="personal-approval" class="personal-approval" aria-labelledby="personal-approval-heading" hidden>
+            <p class="eyebrow">等待你的决定</p><h3 id="personal-approval-heading" tabindex="-1">确认工具权限</h3>
+            <p id="personal-approval-description"></p><strong id="personal-approval-tool"></strong>
+            <pre id="personal-approval-input" tabindex="0" aria-label="工具请求的具体内容"></pre>
+            <p class="helper">此次选择仅对当前请求有效。请核对操作及目标文件后决定。</p>
+            <div class="button-row"><button id="personal-deny" class="secondary" type="button">拒绝</button><button id="personal-allow" type="button">仅允许这一次</button></div>
+          </section>
+          <form id="personal-form" class="personal-composer">
+            <label for="personal-prompt">输入任务</label><textarea id="personal-prompt" rows="3" maxlength="32000" placeholder="例如：先说明这个项目的结构，再帮我检查启动失败的原因。" aria-describedby="personal-send-help" disabled></textarea>
+            <div class="composer-actions"><span id="personal-send-help">Ctrl / ⌘ + Enter 发送</span><div class="composer-buttons"><button id="personal-cancel" class="quiet" type="button" hidden>停止当前操作</button><button id="personal-send" type="submit" disabled>发送任务 <span aria-hidden="true">↑</span></button></div></div>
+          </form>
+          <p id="personal-status" role="status" aria-live="polite">正在读取个人模式状态…</p>
+          <p id="personal-error" role="alert" hidden></p>
+          <details id="personal-diagnostics" class="personal-diagnostics" hidden>
+            <summary>准备耗时与诊断</summary>
+            <pre id="personal-diagnostics-text" tabindex="0" aria-label="准备步骤、耗时与诊断代码"></pre>
+            <div class="button-row"><button id="personal-copy-diagnostics" class="secondary" type="button">复制诊断信息</button>
+            <button id="personal-export-diagnostics" class="secondary" type="button">导出诊断 JSON</button></div>
+            <p id="personal-diagnostics-copy-status" class="helper" role="status" aria-live="polite"></p>
+            <p class="helper">诊断只包含版本、步骤、耗时和错误代码，不包含账户、项目路径或对话内容。它不代替客户完整双向对话的中央备份。</p>
+          </details>
+        </section>
+      </div>
+    </section>
+    <section id="workspace-panel" class="connection" role="tabpanel" aria-labelledby="workspace-tab" hidden>
+    <p class="eyebrow">受管工作区 · 桌面连接</p>
+    <h1>连接你的工作区</h1>
+    <p class="intro">填写管理员提供的工作区地址，打开后导入你本人的连接文件，再确认登录。</p>
+    <form id="connect-form">
+      <label for="workspace-url">工作区地址</label>
+      <input id="workspace-url" name="workspace" type="url" placeholder="https://work.example.com" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" required>
+      <button id="connect-button" type="submit">打开工作区 <span aria-hidden="true">→</span></button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="development" class="development" hidden>已开启数字回环开发测试；HTTP 仅允许 127.0.0.1 或 [::1]。</p>
+    <section class="note"><h2>每次连接由你确认</h2><p>客户端连接已准备好的服务端，不会在电脑上另行启动模型。关闭或断开工作区后，再次连接需要重新登录。</p></section>
+    </section>
+    <section id="routing-panel" role="tabpanel" aria-labelledby="routing-tab" hidden>
+      <div class="routing-heading"><div><p class="eyebrow">内置规则库 · 本机持久保存</p><h2>Claude 专用分流</h2></div><span id="routing-stage" class="badge">正在载入规则库</span></div>
+      <p class="routing-intro">按两张更正图收录 <strong>36 条主规则 + 6 条共享规则</strong>。所有选中规则使用同一个出口策略。</p>
+      <aside class="routing-boundary"><strong>实际代理状态以核验结果为准</strong><span>可连接本机已启动的 Mihomo，将规则写入活动配置并核对内核。Shadowrocket 使用导出的片段导入。此处不会启动代理核心，也不会切换系统代理或 TUN。</span></aside>
+      <div class="routing-grid">
+        <div class="routing-controls">
+          <label for="routing-policy">出口策略名称（应绑定固定节点）</label>
+          <input id="routing-policy" type="text" value="Claude" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="routing-policy-help">
+          <p id="routing-policy-help" class="helper">默认 Claude 是待绑定的名称，不代表已存在或已验证的出口。</p>
+          <label class="toggle"><input id="routing-shared" type="checkbox" checked><span>包括共享服务规则 <small id="routing-shared-count">6 条</small></span></label>
+          <p class="helper">共享域名也可能用于其他网站。关闭后只导出主规则。</p>
+          <p id="routing-count" class="rule-count">正在核对规则数量…</p>
+          <div class="button-row"><button id="routing-generate" type="button" disabled>生成配置预览</button><button id="routing-import" class="secondary" type="button" disabled>导入规则片段</button></div>
+          <div class="button-row small-actions"><button id="routing-reset" class="quiet" type="button" disabled>恢复内置规则</button><button id="routing-undo" class="quiet" type="button" disabled>撤回上次更改</button></div>
+          <p id="routing-mode" class="helper">分流规则保存在本用户的私有目录，重启后继续使用。</p>
+          <details class="routing-details"><summary>规则清单 <span id="routing-list-count"></span></summary><h3 id="routing-main-title">主规则</h3><ol id="routing-main-list"></ol><h3 id="routing-shared-title">共享规则</h3><ol id="routing-shared-list"></ol></details>
+          <details class="routing-details"><summary>来源与规则库摘要</summary><p id="routing-provenance" class="helper"></p><div id="routing-sources"></div></details>
+        </div>
+        <div class="routing-preview">
+          <label for="routing-format">预览与导出格式</label>
+          <select id="routing-format"><option value="mihomo">Mihomo · rules 片段</option><option value="shadowrocket">Shadowrocket · [Rule] 片段</option></select>
+          <textarea id="routing-output" aria-label="生成的规则片段" readonly spellcheck="false" placeholder="选择出口与共享规则后，点击「生成配置预览」。"></textarea>
+          <div class="button-row"><button id="routing-copy" class="secondary" type="button" disabled>复制片段</button><button id="routing-export" type="button" disabled>导出新文件</button></div>
+          <p class="helper">只导入独立 rules: 或 [Rule] 片段，不读取节点、账户或凭据。导出不会覆盖已有配置；请放在通用兜底规则之前。</p>
+        </div>
+      </div>
+      <section class="proxy-panel" aria-labelledby="proxy-heading">
+        <h3 id="proxy-heading">应用到本机 Mihomo</h3>
+        <p class="helper">先在代理客户端启用本机控制器并选择规则模式，再选择该内核正在使用的活动配置。需要普通单文档 YAML 或 JSON；配置中的出口须已绑定固定节点。远端工作区的模型出口由服务器管理。</p>
+        <div class="proxy-fields"><div><label for="proxy-controller">本机控制器</label><input id="proxy-controller" type="text" value="http://127.0.0.1:9090" autocomplete="off" spellcheck="false" maxlength="80"></div>
+        <div><label for="proxy-secret">控制器密钥（仅本次会话）</label><input id="proxy-secret" type="password" autocomplete="off" maxlength="4096" placeholder="控制器未设密钥时留空"></div></div>
+        <div class="button-row"><button id="proxy-preview" class="secondary" type="button" disabled>选择活动配置并预览</button><button id="proxy-apply" type="button" disabled>确认应用到内核</button></div>
+        <p id="proxy-preview-text" class="helper">尚未选择活动配置；不会自动查找或修改代理设置。</p>
+        <div class="button-row small-actions"><button id="proxy-query" class="quiet" type="button">查询应用结果</button><button id="proxy-observe" class="quiet" type="button" disabled>检查活动连接命中</button><button id="proxy-restore" class="quiet" type="button" disabled>恢复原配置</button></div>
+        <p id="proxy-state" class="helper">尚未核验本机代理。</p>
+        <p id="proxy-status" role="status" aria-live="polite"></p>
+        <p class="helper">原配置备份仅保存在本机私有目录，可能包含原有控制器密钥和节点凭据。规则回读与连接链核验不等于公网出口 IP 证明；重启后请查询当前结果。</p>
+      </section>
+      <p id="routing-status" role="status" aria-live="polite"></p>
+    </section>
+    <footer><span id="version">桌面开发版</span><span>未签名开发交付</span></footer>
+  </main><script src="welcome.js"></script>
+</body></html>

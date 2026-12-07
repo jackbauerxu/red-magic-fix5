@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "kit_version": "4.9.0",
+  "reviewed_at_utc": "2026-11-13",
+  "claude_cage": {
+    "repository": "https://github.com/Lee-xeo/Claude-Cage",
+    "reviewed_commit": "df4984ce03923bb36adce31faeb38ec80f0003f1",
+    "role": "prepared_linux_guest_cli_adapter",
+    "agent_protocol": 1,
+    "binary_bundled": false,
+    "runtime_version_policy": "capability_checked_not_binary_attested",
+    "main_license": "MIT",
+    "bundled_component_licenses": "See upstream NOTICE and THIRD_PARTY_LICENSES",
+    "nodes_only_proxy_import": true
+  },
+  "oneclick": {
+    "cage_release_tag": "v0.1.7",
+    "cage_release_source_commit": "9ade09f52981262916aacf404de34b018b602942",
+    "cage_sha256sums_sha256": "b3897e5e786ee333c1698430372b2fb57e8f70090c78a910d8b51303807546d3",
+    "cage_install_platforms": [
+      "linux-amd64",
+      "macos-arm64"
+    ],
+    "magpie_account_api_reviewed_commit": "a8fa771a63d1b337d52c5376544c4ea11236da76",
+    "agent_route_release_policy": "Resolve official release commit once and persist exact SHA; retries never silently change generation",
+    "native_claude_release_policy": "Resolve official stable once or accept explicit version; pin manifest, exact platform artifact and SHA256 in private state; no silent version change on retry",
+    "native_claude_download_root": "https://downloads.claude.ai/claude-code-releases",
+    "native_claude_manifest_signer": "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE",
+    "native_claude_macos_team_id": "Q6L2SF6YDW"
+  },
+  "agent_route": {
+    "repository": "https://github.com/ryuu-restart/agent-route",
+    "reviewed_source_commit": "08f0258ecb2035ca7e11170d1845611071b84a27",
+    "default_release_commit": "8f42b5cf023c51bb04f62cea505bfb6eea9a49e1",
+    "manifest_sha256": "b6d78b79aa554f7b6ceabf08491d1267c67fdee480b9563f34e10bc417ec02de",
+    "index_sha256": "6e1fe0407324c5e450f2165361bd90e258644b8c7ed98f7f57b82a697dc49bdc",
+    "generated_at_utc": "2026-11-13T08:19:23.562055+00:00",
+    "role": "public_rule_data_adapter_for_independent_mihomo",
+    "default_mode": "strict",
+    "upstream_code_bundled": false,
+    "rule_data_bundled": false,
+    "main_license": "GPL-3.0",
+    "data_licenses": "See release LICENSE, NOTICE.md, sources.json and licenses/",
+    "updates": "Explicit SHA selection; no automatic tracking of floating branches"
+  },
+  "cc_gateway": {
+    "repository": "https://github.com/motiful/cc-gateway",
+    "reviewed_commit": "447fad19b2b98602058951cad53895ed56e5ea84",
+    "reviewed_version": "0.2.0",
+    "role": "native_ccg_client_and_official_privacy_settings_adapter",
+    "main_license": "MIT",
+    "copyright": "2026 whiletrue0x",
+    "license_file": "integrations/cc_gateway_LICENSE.txt",
+    "readme_disclaimer": "Upstream README separately states educational use and no commercial use; this record does not resolve the discrepancy with LICENSE.",
+    "original_reverse_proxy_bundled": false,
+    "single_oauth_pool_used": false,
+    "identity_or_system_prompt_rewriting": false,
+    "tls_verification_required": true,
+    "account_authorization": "Existing per-user gateway binding, quotas, concurrency and usage remain authoritative",
+    "privacy": {
+      "default": "minimal",
+      "modes": [
+        "minimal",
+        "strict",
+        "off"
+      ],
+      "network_isolation": false
+    }
+  },
+  "claude_cleanup": {
+    "repository": "https://github.com/suyuan2022/suyuan-skill",
+    "reviewed_commit": "5a6848ffd3c2b4f6705aa18547117ed1b1bf05cb",
+    "reviewed_at_utc": "2026-11-15",
+    "upstream_path": "claude-cleanup",
+    "role": "macos_pre_use_backup_and_cache_cleanup_adapter",
+    "main_license": "MIT",
+    "license_file": "integrations/claude_cleanup/LICENSE",
+    "source_manifest": "integrations/claude_cleanup/source.json",
+    "upstream_source_bundled": true,
+    "upstream_source_modified": false,
+    "script_sha256": "82ab27aa14c83773a1d7246667f3d2f7019a2bba8ea2d5e59c859050171ad7de",
+    "runtime_update_policy": "Reviewed fixed source ships only with a verified toolkit release; repository cache never replaces or executes cleanup code",
+    "automatic_cleanup_scope": "Regenerable cache and logs only, after backup; no identity rotation, Keychain deletion or timezone changes"
+  },
+  "scheduled_updates": {
+    "added_at_utc": "2026-11-14",
+    "default_mode": "auto",
+    "default_schedule": "Daily 03:30 target-machine local time, plus documented scheduler delay",
+    "core_source_repositories": {
+      "magpie": "yetone/magpie@main",
+      "claude_cage": "Lee-xeo/Claude-Cage@main",
+      "agent_route": "ryuu-restart/agent-route@master",
+      "cc_gateway": "motiful/cc-gateway@main",
+      "claude_cleanup": "suyuan2022/suyuan-skill@main",
+      "claude_channels": "anthropics/claude-plugins-official@main",
+      "cc_desk": "sun168567/cc-desk-tunnel@main"
+    },
+    "source_cache_policy": "Resolve full commit, fetch fixed-commit archive over verified TLS, validate tar inventory and bounds, retain current and previous; never extract or execute",
+    "reviewed_commit_policy": "This file records adapter review baselines; scheduled discoveries and active runtime versions live in separate private receipts",
+    "existing_policy_scope": "Existing explicit four-, five- and six-repository selections retained; new policies and historical default-seven reconfiguration use all seventeen repositories. Startup refresh always checks all seventeen.",
+    "runtime_cleanup": "Never scheduled; source updates cache fixed-commit archives without extracting, executing or replacing the reviewed cleanup bundle",
+    "runtime_images": "Configured official channels, immutable digest, idle checks, checkpoint, native user-policy validation, rollback without discarding new usage",
+    "runtime_agent_route": "Resolve release SHA each scheduled run, verify existing data schema/digests/licenses and export new strict generation; never apply to system or Cage",
+    "runtime_managed_native_claude": "Official signed stable, private version, configuration compare-and-swap; preserve rotated credentials, disabled profile and default selection",
+    "runtime_cage": "Source synchronization is automatic; workbench application upgrade uses the supported manual flow",
+    "system_dependencies": "Docker Engine, Compose and Python remain owned by the system package manager or user installation",
+    "toolkit_release_origin": null,
+    "scheduler_linux": "Owned systemd system or user timer with actual enabled/active verification",
+    "scheduler_macos": "Owned per-user LaunchAgent with actual loaded-job verification; requires GUI session",
+    "history_limit": 30,
+    "source_generation_limit": 2,
+    "runtime_channels": "Not scheduled or connected by repository sync; explicit owner-only personal channel sessions use reviewed plugin files and a pinned local Bun selection",
+    "runtime_cc_desk": "Verified toolkit source migration, private Node repair/upgrade, signed stable CLI isolated validation, instance/policy CAS, health checks and retained rollback generations; audit role also stages SQLite schema migrations. Unknown upstream code remains needs_adapter."
+  },
+  "simple_console": {
+    "default_entry": "interactive_chinese_menu",
+    "persistent_command": "cgk",
+    "mac_terminal_entry": "Start.command",
+    "explicit_cli_compatible": true,
+    "connection_import": "owned_regular_file_permissions_0600",
+    "discovery": "known_private_installer_directories",
+    "health": "explicit_non_inference_probe",
+    "scheduler_only_recovery": "preserve_runtime_key_model_privacy",
+    "diagnostics": "local_private_allowlist_without_credentials_or_raw_logs",
+    "public_http_listener": false
+  },
+  "claude_channels": {
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "reviewed_commit": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6",
+    "reviewed_at_utc": "2026-11-16",
+    "providers": [
+      "telegram",
+      "discord"
+    ],
+    "role": "optional_official_personal_session_channels",
+    "upstream_source_bundled": false,
+    "runtime": "bun",
+    "authentication": "Existing isolated personal claude.ai subscription login; organization controls remain authoritative",
+    "source_verification": "Official marketplace provenance plus pinned critical file SHA256 values",
+    "activation": "Disabled in ordinary personal sessions; explicitly start selected channel only",
+    "configuration": "Per-provider private state and owner-only allowlist; no global Claude configuration",
+    "update_policy": "Repository maintenance checks/caches source only; reviewed plugin code changes with toolkit releases; Bun exact selected release remains pinned"
+  },
+  "cc_desk": {
+    "repository": "https://github.com/sun168567/cc-desk-tunnel",
+    "reviewed_commit": "abee9d0ffa62130664f9e97f70d8efb81a6b2bd1",
+    "reviewed_release": "v0.3.17",
+    "reviewed_at_utc": "2026-11-23",
+    "role": "optional_per_customer_managed_workspace",
+    "upstream_source_bundled": false,
+    "source_archive_sha256": "6e48dc5c3ed514d7c0e45c6a8387674e297ad98fb5be377013d31bda5975852d",
+    "runtime": "private Node.js 24.22.3; initial API-only official CLI 2.1.321; signed stable 2.1-series CLI upgrades require isolated validation",
+    "audit": "Mandatory server acknowledgement before supported message/approval execution; explicit customer consent",
+    "isolation": "One customer per instance; distinct OS user or container for tenant isolation",
+    "desktop_binary_built": false,
+    "real_provider_acceptance_completed": false,
+    "scheduled_update_policy": "Startup/coordinated reviewed source and private runtime transactions; signed isolated CLI upgrade and execution-policy CAS migration. Retain previous generation and preserve credentials. Unknown commits/protocols still require a reviewed toolkit adapter."
+  }
+}

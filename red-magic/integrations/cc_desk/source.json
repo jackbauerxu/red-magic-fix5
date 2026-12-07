@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/sun168567/cc-desk-tunnel",
+  "version": "0.3.17",
+  "commit": "abee9d0ffa62130664f9e97f70d8efb81a6b2bd1",
+  "archive_sha256": "6e48dc5c3ed514d7c0e45c6a8387674e297ad98fb5be377013d31bda5975852d",
+  "protocol": 28,
+  "runtime": 2,
+  "source_hashes": {
+    "apps/desktop/src/WebGate.tsx": "798d726c03c3640559716d698f37f98bd04c0fd4fe1605a1644e516cd4da36df",
+    "apps/server/src/server.ts": "cffa29b219809077df5173d5978462b8f6303a9bd1e85c88992d6d7afaab5daf",
+    "apps/server/src/claude.ts": "52945fca18029cf6c3fb6247edc08e3e9e3676aebd0191b4c1a4ecf44568a8d4",
+    "apps/server/src/config.ts": "4290234d7859754996019a7376733acaa3137c138640da56b362a79af1f134cd",
+    "apps/server/src/main.ts": "2ee5d80c268bb1ba3322c2f6bfb5e2cb35c7309bbe90ab41477f3eb16384020c",
+    "apps/server/src/web-access.ts": "74a7bf3c26970f4cb9c7043d905d4084e68884109c3e2042d50b6a2c412e8b6f",
+    "package-lock.json": "7c4dae01ee47fb31603412ae9134f807875bc08ec8a35f0933d55e87e2a2c7cb"
+  },
+  "adapter": "red-magic-audit-v1",
+  "reviewed_at": "2026-11-23",
+  "runtime_auth": "authorized_anthropic_api_key",
+  "desktop_binary_bundled": false,
+  "review_scope": "Reviewed e5386a8 to abee9d0: protocol 28 additive device-project fields, SSH diagnostics and cross-device UI. Fixed source and managed chat/approval capture; strict namespace executions reject host SSH, terminal and OAuth mutation remain disabled. Source build is not a signed desktop release."
+}

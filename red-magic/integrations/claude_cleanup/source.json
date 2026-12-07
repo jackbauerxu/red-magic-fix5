@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "repository": "suyuan2022/suyuan-skill",
+  "commit": "5a6848ffd3c2b4f6705aa18547117ed1b1bf05cb",
+  "skill": "claude-cleanup",
+  "upstream_path": "claude-cleanup",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 5585,
+      "sha256": "015609bd9307993a3e4c65c51922e28320e9a640ed123309bb3a8df9edc59ce5"
+    },
+    {
+      "path": "scripts/claude_cleanup.py",
+      "bytes": 46276,
+      "sha256": "82ab27aa14c83773a1d7246667f3d2f7019a2bba8ea2d5e59c859050171ad7de"
+    },
+    {
+      "path": "references/context-slim.md",
+      "bytes": 19605,
+      "sha256": "1e0589ed42262142d6ef33280b9e95484faea8eafdd049bb3d833e1729e2bdb9"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1063,
+      "sha256": "789f881ee4ad00af42299de0d7af7c85443fa8280ec8048af1aedf117a035759"
+    },
+    {
+      "path": "upstream_tests/test_claude_cleanup.py",
+      "bytes": 25436,
+      "sha256": "aeb5d615a30d14b518cbf86bdc76a8c92172f77e7ffc8462f9c7f52520693e4d"
+    }
+  ],
+  "modified": false
+}

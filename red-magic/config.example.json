@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "mode": "tunnel",
+  "domain": "api.example.com",
+  "email": "",
+  "admin_port": 3430,
+  "local_port": 18080,
+  "metrics_port": 12000,
+  "images": {
+    "magpie": "ghcr.io/yetone/magpie:stable",
+    "edge": "nginx:stable-alpine",
+    "cloudflared": "cloudflare/cloudflared:latest",
+    "caddy": "caddy:2-alpine"
+  }
+}

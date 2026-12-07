@@ -1,0 +1,9 @@
+{
+  "name": "red-magic-desktop",
+  "productName": "Red Magic",
+  "version": "4.26.4",
+  "private": true,
+  "description": "Red Magic unified personal and managed workspace desktop",
+  "main": "main.cjs",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "claude-qwerty-20261122",
+  "revision": 1,
+  "name": "Claude 专用分流",
+  "sources": {
+    "original_post": "https://x.com/qwerty__cs/status/2124495008070091159",
+    "correction_post": "https://x.com/qwerty__cs/status/2124502685210804571",
+    "verified_from": "user-supplied-corrected-images",
+    "images": [
+      {
+        "filename": "image(20261122-212359).png",
+        "sha256": "c7ce71f13711acb60d598d111a31b45d5cd8ace253676270f9d036be17089176"
+      },
+      {
+        "filename": "image(20261122-212342).png",
+        "sha256": "21d3c5258f74803ab9d2da00ae16aede121df9e8c6e5192ca09ae95f2cbca2bc"
+      }
+    ]
+  },
+  "main": [
+    {"type": "DOMAIN-SUFFIX", "value": "claude.ai"},
+    {"type": "DOMAIN-SUFFIX", "value": "anthropic.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "claude.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "claudeusercontent.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "claude.app"},
+    {"type": "DOMAIN-SUFFIX", "value": "claudemcpcontent.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "clau.de"},
+    {"type": "DOMAIN-SUFFIX", "value": "claudemcpclient.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "intercom.io"},
+    {"type": "DOMAIN-SUFFIX", "value": "intercomcdn.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "intercomassets.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "intercom-messenger.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "siftscience.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "claude.dev"},
+    {"type": "DOMAIN-SUFFIX", "value": "claude.site"},
+    {"type": "DOMAIN-SUFFIX", "value": "claudeacademy.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "claude.new"},
+    {"type": "DOMAIN-SUFFIX", "value": "ant.dev"},
+    {"type": "DOMAIN-SUFFIX", "value": "anthropic.team"},
+    {"type": "DOMAIN-SUFFIX", "value": "antspace.dev"},
+    {"type": "DOMAIN-SUFFIX", "value": "chatbotclaude.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "claudepages.dev"},
+    {"type": "DOMAIN-SUFFIX", "value": "claudestudio.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "us5.datadoghq.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "browser-intake-us5-datadoghq.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "r.stripe.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "us.sentry.io"},
+    {"type": "DOMAIN-SUFFIX", "value": "fcmtoken.googleapis.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "servd-anthropic-website.b-cdn.net"},
+    {"type": "DOMAIN-SUFFIX", "value": "anthropic.auth0.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "anthropic-com.ghost.io"},
+    {"type": "DOMAIN-SUFFIX", "value": "anthropic.com.cdn.cloudflare.net"},
+    {"type": "IP-CIDR", "value": "34.8.0.0/16", "no_resolve": true},
+    {"type": "IP-CIDR", "value": "160.79.104.0/21", "no_resolve": true},
+    {"type": "IP-CIDR", "value": "153.61.208.0/20", "no_resolve": true},
+    {"type": "IP-CIDR", "value": "153.61.224.0/22", "no_resolve": true}
+  ],
+  "shared": [
+    {"type": "DOMAIN-SUFFIX", "value": "hcaptcha.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "challenges.cloudflare.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "withpersona.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "yoti.com"},
+    {"type": "DOMAIN-SUFFIX", "value": "statsigapi.net"},
+    {"type": "DOMAIN-SUFFIX", "value": "cdn.usefathom.com"}
+  ]
+}

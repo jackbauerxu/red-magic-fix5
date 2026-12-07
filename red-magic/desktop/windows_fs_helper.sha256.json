@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "target": "win32-x64",
+  "sha256": "21e85183bf83c599c67139c129860c5a1a632e7b8ec3e67c93f6a9e3109f0fe7",
+  "source_sha256": "7543405f3a5d3c5ed1b7b78ad2c9a1887321d9657a53fca0c776654bdb5ed871",
+  "native_windows_tested": false
+}
